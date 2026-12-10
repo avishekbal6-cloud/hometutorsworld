@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* Tokens from DESIGN.md (violet + amber). */
+@theme inline {
+  --color-primary: #6b2fa0;
+  --color-primary-hover: #4a1f72;
+  --color-night: #2a1446;
+  --color-night-2: #3e2263;
+  --color-night-chip: #4a2c72;
+  --color-accent: #f2a93b;
+  --color-lavender: #f4eefb;
+  --color-ink: #1f1a2e;
+  --color-muted: #5e5872;
+  --color-on-night: #d9c8f0;
+  --color-line: #ece7f3;
+  --color-line-strong: #dcd3ea;
+  --color-paper: #fcfbfe;
+  --color-success: #1e7a4c;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Keep anchored sections clear of the sticky header. */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+@keyframes htw-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes htw-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+@keyframes htw-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes htw-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+.htw-flow {
+  animation: htw-flow 1s linear infinite;
+}
+.htw-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: htw-pulse 2.4s ease-out infinite;
+}
+.htw-float {
+  animation: htw-float 5s ease-in-out infinite;
+}
+.htw-blink {
+  animation: htw-blink 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .htw-flow,
+  .htw-pulse,
+  .htw-float,
+  .htw-blink {
+    animation: none;
+  }
+}
